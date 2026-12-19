@@ -1,25 +1,12 @@
-// E2E 공통: 정적 서버(_headers 적용)와 브라우저. 브라우저는 설치된 Chrome을 쓴다(CHROME_PATH로 바꿀 수 있음).
+// E2E 공통: 정적 서버(_headers 적용)와 브라우저. 설정값은 config.mjs.
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { CHROME_PATH, DEVICE, MIME_TYPES, STORAGE_KEY, WAIT_MS } from "./config.mjs";
 
 export const ROOT = fileURLToPath(new URL("../..", import.meta.url));
-const TYPES = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript",
-  ".mjs": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".webp": "image/webp",
-  ".ico": "image/x-icon",
-  ".txt": "text/plain",
-};
 
 // Netlify _headers 형식(경로 줄 + 들여쓴 "이름: 값" 줄)을 읽는다. 경로의 *는 아무 글자나.
 async function readHeaders() {
@@ -61,7 +48,7 @@ export async function startServer() {
     } catch {}
     try {
       const body = await readFile(file);
-      const h = { "Content-Type": TYPES[extname(file)] || "application/octet-stream" };
+      const h = { "Content-Type": MIME_TYPES[extname(file)] || "application/octet-stream" };
       for (const r of rules) if (r.re.test(url.pathname)) for (const [k, v] of r.h) h[k] = v;
       res.writeHead(200, h);
       res.end(body);
@@ -76,7 +63,7 @@ export async function startServer() {
 
 export async function launch() {
   return chromium.launch({
-    executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",
+    executablePath: CHROME_PATH,
     args: ["--no-sandbox"],
     headless: true,
   });
@@ -84,13 +71,7 @@ export async function launch() {
 
 // 휴대폰 화면 한 장. 페이지 오류와 CSP 위반은 모아 두었다가 테스트 끝에 확인한다.
 export async function mobilePage(browser) {
-  const ctx = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 1,
-    isMobile: true,
-    hasTouch: true,
-    locale: "ko-KR",
-  });
+  const ctx = await browser.newContext(DEVICE);
   const page = await ctx.newPage();
   page.errors = [];
   // CSP 위반(Report-Only 포함)은 브라우저 이벤트로 모은다.
@@ -109,7 +90,7 @@ export async function mobilePage(browser) {
 }
 
 export const cspViolations = (page) => page.evaluate(() => window.__csp || []);
-export const state = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("vt.v3") || "null"));
+export const state = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) || "null"), STORAGE_KEY);
 export const hash = (page) => page.evaluate(() => location.hash.slice(1) || "home");
 
 // 예매 흐름 단계(여러 테스트 파일이 같이 쓴다).
@@ -137,8 +118,8 @@ export function flow(base) {
     await page.click('a[href="#pay"]');
     await page.check("#pay-ok");
     await page.click('[data-act="pay-flight"]');
-    await page.waitForFunction(() => JSON.parse(localStorage.getItem("vt.v3"))?.booking?.flight, null, {
-      timeout: 5000,
+    await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key))?.booking?.flight, STORAGE_KEY, {
+      timeout: WAIT_MS,
     });
   }
 
@@ -150,7 +131,7 @@ export function flow(base) {
     await page.click('a[href="#staypay"]');
     await page.check("#pay-ok");
     await page.click('[data-act="pay-stay"]');
-    await page.waitForSelector(".ticket.stay", { timeout: 5000 });
+    await page.waitForSelector(".ticket.stay", { timeout: WAIT_MS });
   }
   return { open, pickFare, bookFlight, bookStay };
 }
