@@ -1,0 +1,19 @@
+# 대표 주소는 www.gatdaom.com. 다른 주소로 들어오면 같은 경로로 보낸다(gatdaom.com → www는 Netlify가 알아서 한다).
+https://xn--839a62k16r.com/*     https://www.gatdaom.com/:splat  301!
+http://xn--839a62k16r.com/*      https://www.gatdaom.com/:splat  301!
+https://www.xn--839a62k16r.com/* https://www.gatdaom.com/:splat  301!
+http://www.xn--839a62k16r.com/*  https://www.gatdaom.com/:splat  301!
+https://tripdone.netlify.app/*   https://www.gatdaom.com/:splat  301!
+
+# 저장소 안 문서·스크립트·테스트는 사이트에서 열리지 않게 404로 막는다.
+/CLAUDE.md      /not-found  404!
+/README.md      /not-found  404!
+/CONTRIBUTING.md /not-found  404!
+/SECURITY.md    /not-found  404!
+/.github/*      /not-found  404!
+/package.json   /not-found  404!
+/.gitignore     /not-found  404!
+/docs/*         /not-found  404!
+/scripts/*      /not-found  404!
+/tests/*        /not-found  404!
+/LICENSE       /not-found  404!
