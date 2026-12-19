@@ -15,8 +15,12 @@
 PR 전에 다음을 실행하고 모두 통과해야 한다.
 
 ```bash
-npm test
+npm ci          # 처음 한 번
+npm test        # 단위 테스트
+npm run e2e     # 흐름·보안 테스트(Chrome 필요)
 ```
+
+테스트 종류와 범위는 [docs/TESTING.md](docs/TESTING.md)에 있다.
 
 ## 작성 원칙
 

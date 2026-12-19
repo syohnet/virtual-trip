@@ -12,6 +12,7 @@ https://tripdone.netlify.app/*   https://www.gatdaom.com/:splat  301!
 /SECURITY.md    /not-found  404!
 /.github/*      /not-found  404!
 /package.json   /not-found  404!
+/package-lock.json /not-found  404!
 /.gitignore     /not-found  404!
 /docs/*         /not-found  404!
 /scripts/*      /not-found  404!
