@@ -1,0 +1,7 @@
+img/
+s/
+node_modules/
+package-lock.json
+js/vendor/
+js/photos.js
+*.md
