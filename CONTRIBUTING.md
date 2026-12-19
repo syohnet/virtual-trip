@@ -74,6 +74,27 @@ Closes #번호
 - `decision` 이슈는 결정 결과를 이슈에 기록하고 닫는다. 결정에 따라 구현할 일은 `작업 요청` 이슈를 새로 만들어 종류 라벨을 붙인다.
 - `suggestion` 이슈는 받아들이면 `작업 요청` 이슈로 다시 쓰고 링크를 남긴 뒤 닫는다. 받아들이지 않으면 이유를 댓글로 남기고 `wontfix`, 이미 있는 내용이면 `duplicate`를 붙여 닫는다.
 
+## 코드 컨벤션
+
+언어마다 널리 쓰는 도구의 기본 규칙을 따르고, 모양은 도구가 자동으로 맞춘다.
+
+| 언어 | 도구 | 하는 일 | 설정 |
+|---|---|---|---|
+| JavaScript, CSS, HTML | Prettier | 들여쓰기, 줄바꿈, 따옴표 등 모양 | `.prettierrc.json`(줄 길이 120) |
+| JavaScript | ESLint | 실수하기 쉬운 코드 찾기 | `eslint.config.js`(권장 규칙) |
+| Python | Ruff | 모양 맞추기와 실수 찾기 | `ruff.toml`(줄 길이 120) |
+
+```bash
+npm run format   # 모양을 자동으로 맞춘다
+npm run lint     # 규칙을 지켰는지 검사한다
+```
+
+- 커밋 전에 `npm run format`을 실행하고 `npm run lint`가 통과해야 한다.
+- 이름은 JavaScript는 `camelCase`, 상수는 `UPPER_CASE`, Python은 `snake_case`를 쓴다.
+- 코드 식별자는 영어, 주석은 한국어로 쓴다.
+- 자동 생성 파일(`js/photos.js`, `s/`)과 외부 라이브러리(`js/vendor/`)는 검사하지 않는다.
+- Python 도구는 [uv](https://docs.astral.sh/uv/)의 `uvx`로 실행한다.
+
 ## 테스트
 
 PR 전에 다음을 실행하고 모두 통과해야 한다.

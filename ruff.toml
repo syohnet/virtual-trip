@@ -1,0 +1,8 @@
+# Ruff: Python 스크립트(scripts/)의 모양 맞추기와 실수 찾기.
+line-length = 120
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I"]
+# 긴 HTML 문자열은 줄을 나눌 수 없어 줄 길이 검사(E501)는 끈다. 코드 줄 길이는 formatter가 맞춘다.
+ignore = ["E501"]

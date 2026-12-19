@@ -30,6 +30,7 @@
 | 언어 | JavaScript(ES 모듈), 프레임워크·빌드 단계 없음 |
 | 실행 | `npm run serve` → http://localhost:8080 |
 | 테스트 | `npm test`(Node 내장 테스트) |
+| 코드 검사 | `npm run format`(자동 정리), `npm run lint`(검사). 규칙은 `CONTRIBUTING.md` |
 | 데이터 저장 | 브라우저 localStorage(키 `vt.v3`), 서버 없음 |
 | 배포 | GitHub `main` 브랜치 푸시 시 Netlify 자동 배포 |
 | 비공개 경로 | `docs/`, `scripts/`, `tests/` 등은 `_redirects`에서 404 처리 |
