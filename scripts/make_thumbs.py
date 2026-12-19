@@ -3,7 +3,9 @@
 사이트는 원본과 이 사본들을 srcset으로 주고 화면 크기에 맞는 것을 브라우저가 고른다(js/app.js의 pic).
 원본 사진이 바뀌면 다시 실행한다: python3 scripts/make_thumbs.py
 """
+
 from pathlib import Path
+
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]

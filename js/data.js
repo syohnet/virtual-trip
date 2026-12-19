@@ -4,8 +4,14 @@
 export const HOME = { code: "ICN", city: "인천", lat: 37.4602, lon: 126.4407, tz: "Asia/Seoul" };
 
 export const TAGS = {
-  history: "역사", architecture: "건축", art: "미술", city: "도시 탐방",
-  food: "음식", beach: "바다", nature: "자연", nomad: "노마드",
+  history: "역사",
+  architecture: "건축",
+  art: "미술",
+  city: "도시 탐방",
+  food: "음식",
+  beach: "바다",
+  nature: "자연",
+  nomad: "노마드",
 };
 
 // 홈 여행지 줄의 칩(입력 화면 여행 타입과 따로). 순서는 첫인상(노마드) → 조건(시간 → 돈) → 목적.
@@ -17,7 +23,23 @@ export const HOME_CHIPS = [
   { key: "nomad", label: "노마드", ids: ["chiangmai", "bali", "malaga", "austin", "vietnam"] },
   { key: "weekend", label: "주말+연차", ids: ["vietnam", "bangkok", "chiangmai"] },
   { key: "value", label: "가성비", ids: ["srilanka", "bali", "bangkok", "vietnam", "chiangmai"] },
-  { key: "food", label: "맛집 투어", ids: ["bangkok", "rome", "lisbon", "vietnam", "malaga", "chiangmai", "austin", "barcelona", "andalusia", "hawaii", "bali"] },
+  {
+    key: "food",
+    label: "맛집 투어",
+    ids: [
+      "bangkok",
+      "rome",
+      "lisbon",
+      "vietnam",
+      "malaga",
+      "chiangmai",
+      "austin",
+      "barcelona",
+      "andalusia",
+      "hawaii",
+      "bali",
+    ],
+  },
   { key: "activity", label: "액티비티", ids: ["hawaii", "malaga", "bali", "srilanka", "sydney"] },
 ];
 
@@ -73,12 +95,66 @@ export const CARRIERS = {
 
 // 숙소 종류. 이름은 각 여행지 파일의 stayNames(같은 순서), 없으면 {city}가 들어간 틀 이름.
 export const STAY_TYPES = [
-  { key: "snail", name: "달팽이 스테이 {city}", kind: "부티크 호텔", stars: 4, base: 1.0, score: 9.1, cancel: true, breakfast: true },
-  { key: "corner", name: "모퉁이집 {city}", kind: "게스트하우스", stars: 3, base: 0.62, score: 8.8, cancel: true, breakfast: false },
-  { key: "cloud", name: "구름다락 호텔 {city}", kind: "호텔", stars: 4, base: 0.8, score: 8.4, cancel: false, breakfast: true },
-  { key: "slow", name: "느린아침 아파트먼트 {city}", kind: "아파트", stars: 0, base: 0.9, score: 9.0, cancel: true, breakfast: false },
-  { key: "keeper", name: "등대지기 그랜드 {city}", kind: "호텔", stars: 5, base: 1.7, score: 9.3, cancel: true, breakfast: true },
-  { key: "wind", name: "바람길 호스텔 {city}", kind: "호스텔", stars: 0, base: 0.3, score: 8.1, cancel: false, breakfast: false },
+  {
+    key: "snail",
+    name: "달팽이 스테이 {city}",
+    kind: "부티크 호텔",
+    stars: 4,
+    base: 1.0,
+    score: 9.1,
+    cancel: true,
+    breakfast: true,
+  },
+  {
+    key: "corner",
+    name: "모퉁이집 {city}",
+    kind: "게스트하우스",
+    stars: 3,
+    base: 0.62,
+    score: 8.8,
+    cancel: true,
+    breakfast: false,
+  },
+  {
+    key: "cloud",
+    name: "구름다락 호텔 {city}",
+    kind: "호텔",
+    stars: 4,
+    base: 0.8,
+    score: 8.4,
+    cancel: false,
+    breakfast: true,
+  },
+  {
+    key: "slow",
+    name: "느린아침 아파트먼트 {city}",
+    kind: "아파트",
+    stars: 0,
+    base: 0.9,
+    score: 9.0,
+    cancel: true,
+    breakfast: false,
+  },
+  {
+    key: "keeper",
+    name: "등대지기 그랜드 {city}",
+    kind: "호텔",
+    stars: 5,
+    base: 1.7,
+    score: 9.3,
+    cancel: true,
+    breakfast: true,
+  },
+  {
+    key: "wind",
+    name: "바람길 호스텔 {city}",
+    kind: "호스텔",
+    stars: 0,
+    base: 0.3,
+    score: 8.1,
+    cancel: false,
+    breakfast: false,
+  },
 ];
 
 // 객실 종류. 숙소 기본 1박 요금에 곱한다.

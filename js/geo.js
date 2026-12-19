@@ -3,21 +3,28 @@ const R = 6371;
 const rad = (d) => (d * Math.PI) / 180;
 
 export function distanceKm(a, b) {
-  const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+  const dLat = rad(b.lat - a.lat),
+    dLon = rad(b.lon - a.lon);
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
 // 가상 비행시간: 대권 거리의 1.1배(실제 항로는 돌아간다)를 시속 820km로, 이착륙 40분, 5분 단위.
 export function flightMinutes(a, b) {
-  return Math.round((distanceKm(a, b) * 1.1 / 820 * 60 + 40) / 5) * 5;
+  return Math.round((((distanceKm(a, b) * 1.1) / 820) * 60 + 40) / 5) * 5;
 }
 
 // 시간대의 그 순간 UTC 오프셋(분).
 export function tzOffsetMin(tz, ms) {
   const f = new Intl.DateTimeFormat("en-US", {
-    timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    timeZone: tz,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
   });
   const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
   const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
@@ -37,8 +44,14 @@ export function zonedToUtc(date, time, tz) {
 // UTC 밀리초 → 그 시간대의 {date: "YYYY-MM-DD", time: "HH:MM", weekday: 0-6}.
 export function localParts(ms, tz) {
   const f = new Intl.DateTimeFormat("en-CA", {
-    timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", weekday: "short",
+    timeZone: tz,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    weekday: "short",
   });
   const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
   const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
@@ -52,7 +65,10 @@ export function addDays(date, n) {
 }
 
 export function daysBetween(a, b) {
-  const p = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  const p = (s) => {
+    const [y, m, d] = s.split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
   return Math.round((p(b) - p(a)) / 86400000);
 }
 

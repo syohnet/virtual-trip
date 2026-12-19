@@ -6,9 +6,13 @@ let last = null;
 export function pageview(name) {
   if (name === last || !window.umami) return;
   last = name;
-  try { window.umami.track((p) => ({ ...p, url: name === "home" ? "/" : `/#${name}` })); } catch {}
+  try {
+    window.umami.track((p) => ({ ...p, url: name === "home" ? "/" : `/#${name}` }));
+  } catch {}
 }
 
 export function track(event, data) {
-  try { window.umami?.track(event, data); } catch {}
+  try {
+    window.umami?.track(event, data);
+  } catch {}
 }

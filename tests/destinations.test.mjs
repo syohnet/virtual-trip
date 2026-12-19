@@ -13,7 +13,8 @@ const has = (path) => existsSync(new URL(path, root));
 test("every destination file is listed in index.js", () => {
   const files = readdirSync(new URL("js/destinations/", root))
     .filter((f) => f.endsWith(".js") && !f.startsWith("_") && f !== "index.js" && f !== "poi.js")
-    .map((f) => f.slice(0, -3)).sort();
+    .map((f) => f.slice(0, -3))
+    .sort();
   assert.deepEqual(DESTINATIONS.map((d) => d.id).sort(), files);
 });
 
@@ -35,7 +36,11 @@ for (const d of DESTINATIONS) {
     assert.equal(d.sights.length, 4, "주요 관광지는 4곳");
     const names = d.pois.map((p) => p.name);
     // 앱(app.js)은 관광지 이름 안에 명소 이름이 들어 있으면 그 사진을 붙인다.
-    for (const s of d.sights) assert.ok(names.some((n) => s.includes(n)), `주요 관광지 "${s}": 이 이름이 들어간 명소가 pois에 없음`);
+    for (const s of d.sights)
+      assert.ok(
+        names.some((n) => s.includes(n)),
+        `주요 관광지 "${s}": 이 이름이 들어간 명소가 pois에 없음`,
+      );
     assert.equal(new Set(names).size, names.length, "명소 이름 중복");
     for (const p of d.pois) {
       assert.ok(TAGS[p.kind], `${p.name}: 태그 ${p.kind}`);
@@ -44,19 +49,37 @@ for (const d of DESTINATIONS) {
       assert.match(p.en || "", /^[^,]+, .+/, `${p.name}: 지도용 영어 이름("이름, 도시") 없음`);
     }
     // 아래 둘은 스크립트를 돌리면 채워진다.
-    assert.ok(PHOTOS[`hero:${d.id}`] && has(PHOTOS[`hero:${d.id}`].src), "큰 사진 없음: python3 scripts/fetch_photos.py");
-    for (const k of [`hero:${d.id}`, ...d.pois.map((p) => p.name)]) if (PHOTOS[k]) for (const dir of ["s", "m"]) assert.ok(has(PHOTOS[k].src.replace(/^img\//, `img/${dir}/`)), `작은 사진 없음(${dir}, ${k}): python3 scripts/make_thumbs.py`);
-    assert.ok(["flight", "stay", "plan"].every((k) => has(`s/${d.id}/${k}/index.html`) && has(`img/og/${d.id}-${k}.jpg`)), "공유 페이지 없음: python3 scripts/make_share_pages.py");
+    assert.ok(
+      PHOTOS[`hero:${d.id}`] && has(PHOTOS[`hero:${d.id}`].src),
+      "큰 사진 없음: python3 scripts/fetch_photos.py",
+    );
+    for (const k of [`hero:${d.id}`, ...d.pois.map((p) => p.name)])
+      if (PHOTOS[k])
+        for (const dir of ["s", "m"])
+          assert.ok(
+            has(PHOTOS[k].src.replace(/^img\//, `img/${dir}/`)),
+            `작은 사진 없음(${dir}, ${k}): python3 scripts/make_thumbs.py`,
+          );
+    assert.ok(
+      ["flight", "stay", "plan"].every((k) => has(`s/${d.id}/${k}/index.html`) && has(`img/og/${d.id}-${k}.jpg`)),
+      "공유 페이지 없음: python3 scripts/make_share_pages.py",
+    );
   });
 }
 
 test("place names are unique across destinations (photo keys)", () => {
   const all = DESTINATIONS.flatMap((d) => d.pois.map((p) => p.name));
-  assert.deepEqual(all.filter((n, i) => all.indexOf(n) !== i), []);
+  assert.deepEqual(
+    all.filter((n, i) => all.indexOf(n) !== i),
+    [],
+  );
 });
 
 test("home chips list exactly the destinations their rule picks, with different first cards side by side", () => {
-  const ids = (f) => DESTINATIONS.filter(f).map((d) => d.id).sort();
+  const ids = (f) =>
+    DESTINATIONS.filter(f)
+      .map((d) => d.id)
+      .sort();
   const rule = {
     nomad: ids((d) => d.tags.includes("nomad")),
     weekend: ids((d) => flightMinutes(HOME, d.airport) <= 360),
@@ -64,9 +87,14 @@ test("home chips list exactly the destinations their rule picks, with different 
     food: ids((d) => d.tags.includes("food")),
   };
   for (const c of HOME_CHIPS) {
-    for (const id of c.ids) assert.ok(DESTINATIONS.some((d) => d.id === id), `${c.label}: unknown destination ${id}`);
+    for (const id of c.ids)
+      assert.ok(
+        DESTINATIONS.some((d) => d.id === id),
+        `${c.label}: unknown destination ${id}`,
+      );
     assert.equal(new Set(c.ids).size, c.ids.length, `${c.label}: 중복`);
     if (rule[c.key]) assert.deepEqual([...c.ids].sort(), rule[c.key], `${c.label}: 기준과 다름`);
   }
-  for (let k = 1; k < HOME_CHIPS.length; k++) assert.notEqual(HOME_CHIPS[k].ids[0], HOME_CHIPS[k - 1].ids[0], "옆 칩 첫 카드 겹침");
+  for (let k = 1; k < HOME_CHIPS.length; k++)
+    assert.notEqual(HOME_CHIPS[k].ids[0], HOME_CHIPS[k - 1].ids[0], "옆 칩 첫 카드 겹침");
 });

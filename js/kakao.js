@@ -14,7 +14,10 @@ const SDK_SRI = "sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCX
 export const kakaoReady = () => Boolean(KAKAO_JS_KEY);
 
 const WD = ["일", "월", "화", "수", "목", "금", "토"];
-const mdw = (d) => { const [, m, dd] = d.split("-"); return `${+m}/${+dd}(${WD[weekdayOf(d)]})`; };
+const mdw = (d) => {
+  const [, m, dd] = d.split("-");
+  return `${+m}/${+dd}(${WD[weekdayOf(d)]})`;
+};
 
 let loading;
 // 버튼이 있는 화면을 그릴 때 미리 불러 둔다. 누른 뒤에 받기 시작하면 휴대폰 브라우저가 카카오톡 앱 열기를 막을 수 있다.
@@ -22,8 +25,14 @@ export function loadSdk() {
   if (window.Kakao) return Promise.resolve(window.Kakao);
   loading ||= new Promise((ok, fail) => {
     const s = document.createElement("script");
-    s.src = SDK; s.integrity = SDK_SRI; s.crossOrigin = "anonymous";
-    s.onload = () => ok(window.Kakao); s.onerror = () => { loading = null; fail(new Error("sdk")); };
+    s.src = SDK;
+    s.integrity = SDK_SRI;
+    s.crossOrigin = "anonymous";
+    s.onload = () => ok(window.Kakao);
+    s.onerror = () => {
+      loading = null;
+      fail(new Error("sdk"));
+    };
     document.head.append(s);
   });
   return loading;
@@ -39,7 +48,10 @@ export function kakaoCard(info) {
       content: {
         title: `${info.area} 여행 일정 by 여행갔다옴`,
         description: `${mdw(info.date)} ~ ${mdw(info.backDate)} · ${info.n}박 ${info.dayCount}일\n명소 ${info.places}곳`,
-        imageUrl, imageWidth: 1200, imageHeight: 630, link,
+        imageUrl,
+        imageWidth: 1200,
+        imageHeight: 630,
+        link,
       },
       buttons: [{ title: "일정 보기", link }],
     };
@@ -50,7 +62,10 @@ export function kakaoCard(info) {
       content: {
         title: `${info.city}행 항공권 by 여행갔다옴`,
         description: `${info.carrier} ${info.flights}\n${mdw(info.date)} ${info.dep} 출발 · 좌석 ${info.seat}`,
-        imageUrl, imageWidth: 1200, imageHeight: 630, link,
+        imageUrl,
+        imageWidth: 1200,
+        imageHeight: 630,
+        link,
       },
       buttons: [{ title: "탑승권 보기", link }],
     };
@@ -60,7 +75,10 @@ export function kakaoCard(info) {
     content: {
       title: `${info.area} 숙소 예약 확정 by 여행갔다옴`,
       description: `${info.name}\n${mdw(info.inDate)} ~ ${mdw(info.outDate)} · ${info.n}박`,
-      imageUrl, imageWidth: 1200, imageHeight: 630, link,
+      imageUrl,
+      imageWidth: 1200,
+      imageHeight: 630,
+      link,
     },
     buttons: [{ title: "예약 확인서 보기", link }],
   };
@@ -68,7 +86,7 @@ export function kakaoCard(info) {
 
 export async function shareKakao(info, say) {
   try {
-    const Kakao = window.Kakao || await loadSdk();
+    const Kakao = window.Kakao || (await loadSdk());
     if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
     Kakao.Share.sendDefault(kakaoCard(info));
   } catch {

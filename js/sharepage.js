@@ -12,8 +12,13 @@ const d = DESTINATIONS.find((x) => x.id === id);
 const i = readShareParams(kind, location.search);
 const WD = ["일", "월", "화", "수", "목", "금", "토"];
 const ok = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s);
-const mdw = (s) => { if (!ok(s)) return ""; const [, m, dd] = s.split("-"); return `${+m}/${+dd}(${WD[weekdayOf(s)]})`; };
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const mdw = (s) => {
+  if (!ok(s)) return "";
+  const [, m, dd] = s.split("-");
+  return `${+m}/${+dd}(${WD[weekdayOf(s)]})`;
+};
+const esc = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 function photo(inner, key = `hero:${id}`, alt = `${d.name} 풍경`) {
   const p = PHOTOS[key];
@@ -22,7 +27,9 @@ function photo(inner, key = `hero:${id}`, alt = `${d.name} 풍경`) {
 }
 
 function qr() {
-  const q = qrcode(0, "M"); q.addData(SITE_URL); q.make();
+  const q = qrcode(0, "M");
+  q.addData(SITE_URL);
+  q.make();
   return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: "여행갔다옴 사이트로 가는 QR 코드" });
 }
 
@@ -55,8 +62,10 @@ function stayTicket(name, n, code) {
   </div>`;
 }
 
-const flightCard = () => `<span class="done-mark">예매 완료</span><h1>${esc(d.airport.city)}행 항공권</h1>${flightTicket()}${i.backFlights ? backLeg() : ""}`;
-const stayCard = () => `<span class="done-mark">예약 확정</span><h1>${esc(d.name)} 숙소 예약</h1>${stayTicket(i.name, i.n, i.code)}`;
+const flightCard = () =>
+  `<span class="done-mark">예매 완료</span><h1>${esc(d.airport.city)}행 항공권</h1>${flightTicket()}${i.backFlights ? backLeg() : ""}`;
+const stayCard = () =>
+  `<span class="done-mark">예약 확정</span><h1>${esc(d.name)} 숙소 예약</h1>${stayTicket(i.name, i.n, i.code)}`;
 
 // ---------- 여행 일정 ----------
 function backLeg() {
@@ -74,9 +83,13 @@ function backLeg() {
 
 function place(p) {
   const ph = PHOTOS[p.name];
-  const img = ph ? `<img src="/${ph.src.replace(/^img\//, "img/s/")}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : `<span class="noimg"></span>`;
+  const img = ph
+    ? `<img src="/${ph.src.replace(/^img\//, "img/s/")}" alt="${esc(p.name)}" loading="lazy" decoding="async">`
+    : `<span class="noimg"></span>`;
   const sub = p.custom ? "직접 넣은 곳" : esc(p.note || "");
-  const link = p.custom ? "" : `<a class="small" href="${earthUrl(p)}" target="_blank" rel="noopener">구글 어스로 보기</a>`;
+  const link = p.custom
+    ? ""
+    : `<a class="small" href="${earthUrl(p)}" target="_blank" rel="noopener">구글 어스로 보기</a>`;
   return `<li class="it-place">${img}<div><b>${esc(p.name)}</b><div class="small">${sub}</div>${link}</div></li>`;
 }
 
@@ -84,8 +97,10 @@ function dayBody(x) {
   if (x.kind === "flight-out") return `<p class="it-fly">✈ 인천 ${esc(i.dep)} 출발 · ${esc(i.flights)}</p>`;
   if (x.kind === "home") return `<p class="it-fly">✈ 인천 ${esc(i.backArr)} 도착</p>`;
   let s = "";
-  if (x.kind === "arrive") s += `<p class="it-fly">✈ ${esc(d.airport.city)} ${esc(i.arr)} 도착 → ${esc(i.stayName)} 체크인</p>`;
-  if (x.kind === "flight-back") s += `<p class="it-fly">✈ ${esc(d.airport.city)} ${esc(i.backDep)} 출발 · ${esc(i.backFlights)}</p>`;
+  if (x.kind === "arrive")
+    s += `<p class="it-fly">✈ ${esc(d.airport.city)} ${esc(i.arr)} 도착 → ${esc(i.stayName)} 체크인</p>`;
+  if (x.kind === "flight-back")
+    s += `<p class="it-fly">✈ ${esc(d.airport.city)} ${esc(i.backDep)} 출발 · ${esc(i.backFlights)}</p>`;
   if (x.items.length) s += `<ul class="it-places">${x.items.map(place).join("")}</ul>`;
   else if (x.kind !== "flight-back" && x.kind !== "arrive") s += `<p class="small">쉬어 가는 날</p>`; // 도착하는 날은 위 도착 줄로 충분
   return s;
@@ -105,13 +120,20 @@ function planCard() {
   <h2 class="sec">숙소</h2>
   ${stayTicket(i.stayName, i.n, i.stayCode)}
   <h2 class="sec">날짜별 일정</h2>
-  <ol class="itin">${days.map((x, k) => `
-    <li><div class="it-h"><b>${k + 1}일차</b><span>${mdw(x.date)}</span></div>${dayBody(x)}</li>`).join("")}</ol>`;
+  <ol class="itin">${days
+    .map(
+      (x, k) => `
+    <li><div class="it-h"><b>${k + 1}일차</b><span>${mdw(x.date)}</span></div>${dayBody(x)}</li>`,
+    )
+    .join("")}</ol>`;
 }
 
-const filled = kind === "flight" ? i.code && ok(i.date)
-  : kind === "stay" ? i.code && ok(i.inDate)
-  : i.code && ok(i.date) && ok(i.start) && i.days;
+const filled =
+  kind === "flight"
+    ? i.code && ok(i.date)
+    : kind === "stay"
+      ? i.code && ok(i.inDate)
+      : i.code && ok(i.date) && ok(i.start) && i.days;
 const card = { flight: flightCard, stay: stayCard, plan: planCard }[kind];
 main.innerHTML = `${d && filled && card ? card() : `<h1>여행갔다옴</h1><p class="lead">링크에 예약 내용 없음</p>`}
   <div class="actions"><a class="btn" href="/">나도 가상 여행 떠나기</a></div>`;
