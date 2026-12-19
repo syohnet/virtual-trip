@@ -8,6 +8,7 @@ og:image)를 읽어 카드로 보여 준다. 그 서버들은 자바스크립트
 사진은 위키미디어 공용 사진(js/photos.js)이고 이미지 안에 출처를 적는다.
 여행지·사진이 바뀌면 다시 실행한다: python3 scripts/make_share_pages.py
 """
+
 import json
 import re
 import subprocess
@@ -38,13 +39,25 @@ def photos():
 
 def texts(d, kind):
     if kind == "flight":
-        return (f"{d['city']}행 항공권", f"인천 ICN → {d['city']} {d['code']} · 가상 모바일 탑승권",
-                f"{d['city']}행 항공권 | 여행갔다옴", f"인천 → {d['city']} 가상 모바일 탑승권")
+        return (
+            f"{d['city']}행 항공권",
+            f"인천 ICN → {d['city']} {d['code']} · 가상 모바일 탑승권",
+            f"{d['city']}행 항공권 | 여행갔다옴",
+            f"인천 → {d['city']} 가상 모바일 탑승권",
+        )
     if kind == "plan":
-        return (f"{d['name']} 여행 일정", "항공권 · 숙소 · 날짜별 일정",
-                f"{d['name']} 여행 일정 | 여행갔다옴", "날짜별 가상 여행 일정")
-    return (f"{d['name']} 숙소 예약", "예약 확정 · 가상 숙소 예약 확인서",
-            f"{d['name']} 숙소 예약 확인서 | 여행갔다옴", "가상 숙소 예약 확인서")
+        return (
+            f"{d['name']} 여행 일정",
+            "항공권 · 숙소 · 날짜별 일정",
+            f"{d['name']} 여행 일정 | 여행갔다옴",
+            "날짜별 가상 여행 일정",
+        )
+    return (
+        f"{d['name']} 숙소 예약",
+        "예약 확정 · 가상 숙소 예약 확인서",
+        f"{d['name']} 숙소 예약 확인서 | 여행갔다옴",
+        "가상 숙소 예약 확인서",
+    )
 
 
 def font(path, size):
@@ -71,7 +84,13 @@ def og_image(d, kind, photo, out):
         size -= 4
     dr.text((56, 470), title, font=font(FONT_B, size), fill="white", anchor="ls")
     dr.text((60, 535), sub, font=font(FONT_R, 36), fill=(255, 241, 232), anchor="ls")
-    dr.text((W - 40, H - 22), f"사진 {photo['artist']} · {photo['license']}", font=font(FONT_R, 20), fill=(230, 230, 230), anchor="rs")
+    dr.text(
+        (W - 40, H - 22),
+        f"사진 {photo['artist']} · {photo['license']}",
+        font=font(FONT_R, 20),
+        fill=(230, 230, 230),
+        anchor="rs",
+    )
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, quality=86, optimize=True, progressive=True)
 
@@ -129,8 +148,20 @@ def site_image(photo, out):
     im = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, shade)
     dr = ImageDraw.Draw(im)
     dr.text((56, 470), "여행갔다옴", font=font(FONT_B, 96), fill="white", anchor="ls")
-    dr.text((60, 535), "여행지 고르기부터 항공권·숙소 예매까지, 가상 여행", font=font(FONT_R, 36), fill=(255, 241, 232), anchor="ls")
-    dr.text((W - 40, H - 22), f"사진 {photo['artist']} · {photo['license']}", font=font(FONT_R, 20), fill=(230, 230, 230), anchor="rs")
+    dr.text(
+        (60, 535),
+        "여행지 고르기부터 항공권·숙소 예매까지, 가상 여행",
+        font=font(FONT_R, 36),
+        fill=(255, 241, 232),
+        anchor="ls",
+    )
+    dr.text(
+        (W - 40, H - 22),
+        f"사진 {photo['artist']} · {photo['license']}",
+        font=font(FONT_R, 20),
+        fill=(230, 230, 230),
+        anchor="rs",
+    )
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, quality=86, optimize=True, progressive=True)
 
@@ -146,9 +177,17 @@ def main():
             og_image(d, kind, photo, img)
             page = ROOT / f"s/{d['id']}/{kind}/index.html"
             page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text(PAGE.format(
-                title=escape(page_title), desc=escape(desc), url=f"{SITE}s/{d['id']}/{kind}/",
-                image=f"{SITE}img/og/{d['id']}-{kind}.jpg?v={OG_VERSION}", alt=escape(f"{title} — {sub}"), id=d["id"], kind=kind))
+            page.write_text(
+                PAGE.format(
+                    title=escape(page_title),
+                    desc=escape(desc),
+                    url=f"{SITE}s/{d['id']}/{kind}/",
+                    image=f"{SITE}img/og/{d['id']}-{kind}.jpg?v={OG_VERSION}",
+                    alt=escape(f"{title} — {sub}"),
+                    id=d["id"],
+                    kind=kind,
+                )
+            )
             print("ok", page.relative_to(ROOT), img.relative_to(ROOT))
 
 

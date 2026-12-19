@@ -26,8 +26,10 @@ export function recommend({ tags = [], warm = false, nights = 7, wishes = [], mo
       if (shared.length) why.push("tags");
       if (warm) {
         const high = d.highs?.[month - 1] ?? d.febHigh;
-        if (high >= 20) { score += 3; why.push("warm"); }
-        else if (high >= 15) score += 1;
+        if (high >= 20) {
+          score += 3;
+          why.push("warm");
+        } else if (high >= 15) score += 1;
         else score -= 2;
       }
       const hours = flightMinutes(HOME, d.airport) / 60;
@@ -35,7 +37,10 @@ export function recommend({ tags = [], warm = false, nights = 7, wishes = [], mo
       if (hours > 8 && nights < 6) score -= 3;
       if (hours < 7 && nights > 10) score -= 1;
       const matched = wishes.map((w) => matchWish(d, w)).filter(Boolean);
-      if (matched.length) { score += 10 * matched.length; why.push("wish"); }
+      if (matched.length) {
+        score += 10 * matched.length;
+        why.push("wish");
+      }
       return { dest: d, score, why, hours, matched };
     })
     .sort((a, b) => b.score - a.score || a.hours - b.hours);

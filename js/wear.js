@@ -14,7 +14,10 @@ const BY_MEAN = [
 
 // month: 1~12. main은 입을 옷, notes는 아침 기온·복장 규정(화면에서 아래 작은 줄).
 export function wearParts(d, month) {
-  const i = month - 1, hi = d.highs[i], lo = d.lows?.[i], rain = d.rain?.[i];
+  const i = month - 1,
+    hi = d.highs[i],
+    lo = d.lows?.[i],
+    rain = d.rain?.[i];
   const parts = [BY_MEAN.find(([t]) => (hi + lo) / 2 >= t)[1]];
   if (d.tags.includes("beach") && hi >= 26) parts.push("수영복");
   if (rain >= 150) parts.push("우산·우비(비 많은 달)");

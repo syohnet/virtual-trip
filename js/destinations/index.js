@@ -14,4 +14,18 @@ import austin from "./austin.js";
 import malaga from "./malaga.js";
 import bali from "./bali.js";
 
-export const DESTINATIONS = [andalusia, barcelona, rome, lisbon, bangkok, chiangmai, vietnam, srilanka, sydney, hawaii, austin, malaga, bali];
+export const DESTINATIONS = [
+  andalusia,
+  barcelona,
+  rome,
+  lisbon,
+  bangkok,
+  chiangmai,
+  vietnam,
+  srilanka,
+  sydney,
+  hawaii,
+  austin,
+  malaga,
+  bali,
+];
