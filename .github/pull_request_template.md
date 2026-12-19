@@ -4,6 +4,6 @@
 Closes #
 
 ## 확인
-- [ ] `npm test` 통과
+- [ ] `npm test`, `npm run e2e` 통과
 - [ ] 화면 변경 시 캡처 첨부
 - [ ] 개인 정보, 인증 정보 없음

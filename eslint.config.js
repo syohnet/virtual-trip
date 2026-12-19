@@ -9,4 +9,6 @@ export default [
   { rules: { "no-empty": ["error", { allowEmptyCatch: true }] } },
   { files: ["js/**/*.js"], languageOptions: { globals: globals.browser } },
   { files: ["tests/**/*.mjs", "eslint.config.js"], languageOptions: { globals: globals.node } },
+  // E2E 테스트는 page.evaluate 안의 코드가 브라우저에서 돌아서 브라우저 전역도 쓴다.
+  { files: ["tests/e2e/**/*.mjs"], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
 ];
