@@ -78,6 +78,7 @@ function backLeg() {
       <div class="r"><div class="t">${esc(i.backArr)}${plus}</div><div class="c">ICN 인천 · ${mdw(i.backArrDate)}</div></div>
     </div></div>
     ${i.backSeat ? `<div class="stub"><div><div class="small">예약 번호</div><div class="code">${esc(i.code)}</div></div><div><div class="small">좌석</div><div class="code">${esc(i.backSeat)}</div></div><div><div class="small">등급</div><div class="code">${esc(i.cabin)}</div></div></div>` : ""}
+    <div class="qr">${qr()}<small>${BOARDING_NOTE}</small></div>
   </div>`;
 }
 
